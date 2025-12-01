@@ -42,10 +42,18 @@ class QPSolver:
         if W is None:
             W = np.eye(m)
         
-        # Weighted least squares: min ||(W^0.5 * J) * ddq - (W^0.5 * error)||^2
-        W_sqrt = np.sqrt(W)
-        J_weighted = W_sqrt @ J
-        error_weighted = W_sqrt @ error
+        # Weighted least squares: min ||(L * J) * ddq - (L * error)||^2
+        # where W = L @ L.T (Cholesky factorization)
+        # For diagonal weight matrices, L = sqrt(W)
+        try:
+            # Try Cholesky factorization for general positive definite W
+            L = np.linalg.cholesky(W)
+        except np.linalg.LinAlgError:
+            # Fallback to element-wise sqrt for diagonal matrices
+            L = np.sqrt(np.diag(np.diag(W)))
+        
+        J_weighted = L @ J
+        error_weighted = L @ error
         
         # Add regularization for numerical stability
         A = J_weighted.T @ J_weighted + self.regularization * np.eye(n)

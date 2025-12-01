@@ -86,13 +86,29 @@ class BaseOrientationTask(Task):
         Returns:
             3D error vector
         """
-        # Simple approximation for small angles
-        # In practice, use proper quaternion error computation
+        # Compute quaternion error: q_error = q_desired * q_current^(-1)
+        # For quaternions q = [w, x, y, z], the conjugate is q* = [w, -x, -y, -z]
         q_des = self.desired_orientation
         q_curr = self.current_orientation
         
-        # Orientation error (simplified)
-        error = self.kp * (q_des[:3] - q_curr[:3])
+        # Quaternion conjugate (inverse for unit quaternions)
+        q_curr_inv = np.array([q_curr[0], -q_curr[1], -q_curr[2], -q_curr[3]])
+        
+        # Quaternion multiplication: q_error = q_des * q_curr_inv
+        w1, x1, y1, z1 = q_des
+        w2, x2, y2, z2 = q_curr_inv
+        
+        q_error = np.array([
+            w1*w2 - x1*x2 - y1*y2 - z1*z2,  # w
+            w1*x2 + x1*w2 + y1*z2 - z1*y2,  # x
+            w1*y2 - x1*z2 + y1*w2 + z1*x2,  # y
+            w1*z2 + x1*y2 - y1*x2 + z1*w2   # z
+        ])
+        
+        # Extract axis-angle error (vector part scaled by angle)
+        # For small angles, error ≈ 2 * [x, y, z]
+        error = 2.0 * self.kp * q_error[1:4]
+        
         return error
     
     def get_jacobian(self) -> np.ndarray:
