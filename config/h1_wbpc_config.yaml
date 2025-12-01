@@ -1,0 +1,50 @@
+# Unitree H1 WBPC Configuration
+
+# Robot parameters
+robot:
+  name: "Unitree H1"
+  type: "humanoid"
+  dof: 19
+
+# Controller parameters
+controller:
+  type: "wbpc_lite"
+  control_rate: 1000  # Hz
+  dt: 0.001  # seconds
+
+# Task weights and priorities
+tasks:
+  base_orientation:
+    weight: 10.0
+    priority: 0
+    kp: 10.0
+    kd: 2.0
+  
+  base_position:
+    weight: 5.0
+    priority: 1
+    kp: 20.0
+    kd: 4.0
+  
+  joint_position:
+    weight: 1.0
+    priority: 2
+    kp: 50.0
+    kd: 5.0
+  
+  contact_force:
+    weight: 2.0
+    priority: 1
+    kp: 1.0
+
+# Safety limits
+safety:
+  max_joint_velocity: 10.0  # rad/s
+  max_joint_acceleration: 50.0  # rad/s^2
+  emergency_stop_threshold: 0.5  # meters (base position error)
+
+# Simulation settings
+simulation:
+  timestep: 0.001
+  gravity: -9.81
+  ground_friction: 0.8
