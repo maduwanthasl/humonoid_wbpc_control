@@ -1,0 +1,22 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/shevi/hum_ws/build/ros_gz_h1_controller",
+        "/home/shevi/hum_ws/install/ros_gz_h1_controller/lib/python3.12/site-packages",
+        "/home/shevi/hum_ws/build/h1_wbpc",
+        "/home/shevi/hum_ws/install/h1_wbpc/lib/python3.12/site-packages",
+        "/home/shevi/hum_ws/build/h1_joint_demos",
+        "/home/shevi/hum_ws/install/h1_joint_demos/lib/python3.12/site-packages",
+        "/home/shevi/ros2_ws/install/zumo_msgs/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/shevi/hum_ws/build/ros_gz_h1_controller",
+        "/home/shevi/hum_ws/install/ros_gz_h1_controller/lib/python3.12/site-packages",
+        "/home/shevi/hum_ws/build/h1_wbpc",
+        "/home/shevi/hum_ws/install/h1_wbpc/lib/python3.12/site-packages",
+        "/home/shevi/hum_ws/build/h1_joint_demos",
+        "/home/shevi/hum_ws/install/h1_joint_demos/lib/python3.12/site-packages",
+        "/home/shevi/ros2_ws/install/zumo_msgs/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ]
+}
